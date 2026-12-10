@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rohan Badhe — Software Engineer at Abhijeet Technoplast, Pune & Part-Time Freelancer skilled in Next.js, React.js, Golang, IoT Systems, PM2, PuTTY, and Hosting.">
+    <title>Rohan Badhe — Software Engineer &amp; Freelance Full-Stack Developer</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+
+    <!-- Prevent theme flash before paint -->
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem('rb-theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const theme = saved || (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Ambient Background Glows -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav aria-label="Primary Navigation">
+                <a href="#home" class="logo-container" aria-label="Rohan Badhe Home">
+                    <div class="RB">RB</div>
+                    <div class="logo-meta">
+                        <span class="logo-text">Rohan Badhe</span>
+                        <span class="logo-sub">Software Engineer</span>
+                    </div>
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#achievements">Certifications</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode" title="Switch theme">
+                        <span class="theme-toggle-track">
+                            <i class="fas fa-sun sun-icon" aria-hidden="true"></i>
+                            <i class="fas fa-moon moon-icon" aria-hidden="true"></i>
+                            <span class="theme-toggle-thumb"></span>
+                        </span>
+                    </button>
+
+                    <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="navLinks">
+                        <span class="menu-btn__burger"></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="status-badge" data-reveal="fade-up">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Software Engineer @ Abhijeet Technoplast &bull; Part-Time Freelancer</span>
+                        </div>
+
+                        <h1 class="hero-title" data-reveal="fade-up" data-delay="100">
+                            Hi, I'm <span class="gradient-text">Rohan Badhe</span>
+                        </h1>
+
+                        <p class="tagline" data-reveal="fade-up" data-delay="200">
+                            <span class="code-bracket">&lt;</span>
+                            <span class="typed-text"></span>
+                            <span class="code-bracket">/&gt;</span>
+                        </p>
+
+                        <p class="hero-summary" data-reveal="fade-up" data-delay="300">
+                            Software Engineer at <strong>Abhijeet Technoplast, Pune</strong> &amp; <strong>Part-Time Freelancer</strong> building IoT-powered Smart Monitoring Systems with <strong>Next.js</strong> &amp; <strong>Golang</strong>, full-stack web applications, and production server deployments with <strong>PM2</strong>, <strong>PuTTY</strong>, and cloud hosting.
+                        </p>
+
+                        <div class="cta-buttons" data-reveal="fade-up" data-delay="400">
+                            <a href="#projects" class="btn primary-btn">
+                                <span>Explore Projects</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <a href="Rohan Badhe Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn secondary-btn">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                                <span>View Resume</span>
+                            </a>
+                            <a href="mailto:rohanbadhe97@gmail.com" class="btn ghost-btn">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <span>Mail Me</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-socials" data-reveal="fade-up" data-delay="500">
+                            <a href="https://github.com/Rohan-Badhe" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Profile">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/rohan-badhe-35530232a/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile">
+                                <i class="fab fa-linkedin" aria-hidden="true"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="https://www.instagram.com/rohanbadhe_1806/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram Profile">
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                                <span>@rohanbadhe_1806</span>
+                            </a>
+                            <a href="https://www.hackerrank.com/profile/RohanBadhe107" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="HackerRank Profile">
+                                <i class="fab fa-hackerrank" aria-hidden="true"></i>
+                                <span>HackerRank</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual" data-reveal="zoom-in" data-delay="250">
+                        <div class="profile-stage">
+                            <div class="profile-ring" aria-hidden="true"></div>
+                            <div class="profile-card spotlight-card">
+                                <div class="profile-image-wrap">
+                                    <img src="image.webp" alt="Portrait of Rohan Badhe">
+                                    <div class="profile-overlay-tag">
+                                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                        <span>Pune, Maharashtra</span>
+                                    </div>
+                                </div>
+                                <div class="profile-card-footer">
+                                    <div class="stat-chip">
+                                        <span class="stat-value" data-count="9.32" data-decimals="2">9.32</span>
+                                        <span class="stat-label">B.Sc. IT CGPA</span>
+                                    </div>
+                                    <div class="stat-divider" aria-hidden="true"></div>
+                                    <div class="stat-chip">
+                                        <span class="stat-value" data-count="6" data-suffix="+">6+</span>
+                                        <span class="stat-label">Live &amp; Core Projects</span>
+                                    </div>
+                                    <div class="stat-divider" aria-hidden="true"></div>
+                                    <div class="stat-chip">
+                                        <span class="stat-value" data-count="20" data-suffix="+">20+</span>
+                                        <span class="stat-label">Tech &amp; DevOps</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Tech Badges -->
+                            <div class="floating-badge badge-react" aria-hidden="true">
+                                <i class="fab fa-react"></i>
+                                <span>Next.js &amp; React</span>
+                            </div>
+                            <div class="floating-badge badge-python" aria-hidden="true">
+                                <i class="fas fa-microchip"></i>
+                                <span>Golang &amp; IoT</span>
+                            </div>
+                            <div class="floating-badge badge-java" aria-hidden="true">
+                                <i class="fas fa-server"></i>
+                                <span>PM2 &amp; Hosting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#about" class="scroll-indicator" aria-label="Scroll down to About section">
+                    <span class="mouse-wheel"></span>
+                    <span class="scroll-text">Scroll to explore</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="section-header" data-reveal="fade-up">
+                    <span class="section-eyebrow">01 / Introduction</span>
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-subtitle">Software Engineer &amp; Part-Time Freelancer crafting IoT, full-stack, and production-hosted web solutions.</p>
+                </div>
+
+                <div class="about-bento">
+                    <div class="bento-card bento-bio spotlight-card" data-reveal="fade-up" data-delay="100">
+                        <div class="bento-badge">
+                            <i class="fas fa-terminal" aria-hidden="true"></i>
+                            <span>Professional Summary</span>
+                        </div>
+                        <h3>Software Engineer &amp; Part-Time Freelance Developer</h3>
+                        <p>
+                            I'm <strong>Rohan Badhe</strong>, currently working as a <strong>Software Engineer at Abhijeet Technoplast, Pune</strong> (since March 2026), where I build an IoT-based <strong>Smart Monitoring System</strong> powered by <strong>Next.js</strong> and <strong>Golang</strong>. Alongside my full-time role, I also take on <strong>part-time freelance projects</strong>&mdash;shipping responsive, client-ready web apps and AI-enabled platforms including <a href="https://xoomgrid.com/" target="_blank" rel="noopener noreferrer" class="inline-link">XoomGrid</a>, <a href="https://infomiles.in/" target="_blank" rel="noopener noreferrer" class="inline-link">Infomiles</a>, and <a href="https://new-collection-shopp.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-link">New Collection Shop</a>.
+                        </p>
+                        <p>
+                            With a B.Sc. in Information Technology (CGPA 9.32/10.0) and strong command over <strong>Next.js</strong>, <strong>React.js</strong>, <strong>Golang</strong>, <strong>Java</strong>, <strong>Python</strong>, <strong>PHP</strong>, <strong>REST APIs</strong>, <strong>WebSockets</strong>, <strong>MySQL</strong>, as well as server operations using <strong>PM2</strong>, <strong>PuTTY</strong>, and <strong>Web Hosting</strong>, I deliver end-to-end software from UI to live deployment.
+                        </p>
+                        <div class="about-actions">
+                            <a href="Rohan Badhe Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn primary-btn">
+                                <i class="fas fa-download" aria-hidden="true"></i>
+                                <span>Download Resume</span>
+                            </a>
+                            <a href="#contact" class="btn secondary-btn">
+                                <i class="fas fa-handshake" aria-hidden="true"></i>
+                                <span>Hire / Freelance Enquiry</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-details spotlight-card" data-reveal="fade-up" data-delay="200">
+                        <div class="bento-badge">
+                            <i class="fas fa-address-card" aria-hidden="true"></i>
+                            <span>Quick Details</span>
+                        </div>
+                        <div class="detail-list">
+                            <div class="detail-item">
+                                <div class="detail-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                                <div class="detail-body">
+                                    <span class="detail-label">Email (Open for Enquiries)</span>
+                                    <a href="mailto:rohanbadhe97@gmail.com" class="detail-value">rohanbadhe97@gmail.com</a>
+                                </div>
+                                <button type="button" class="copy-btn" data-copy="rohanbadhe97@gmail.com" aria-label="Copy email address" title="Copy email">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+                                <div class="detail-body">
+                                    <span class="detail-label">Phone</span>
+                                    <a href="tel:+917057338057" class="detail-value">+91 7057338057</a>
+                                </div>
+                                <button type="button" class="copy-btn" data-copy="+91 7057338057" aria-label="Copy phone number" title="Copy phone">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-icon"><i class="fab fa-instagram" aria-hidden="true"></i></div>
+                                <div class="detail-body">
+                                    <span class="detail-label">Instagram</span>
+                                    <a href="https://www.instagram.com/rohanbadhe_1806/" target="_blank" rel="noopener noreferrer" class="detail-value">@rohanbadhe_1806</a>
+                                </div>
+                                <button type="button" class="copy-btn" data-copy="rohanbadhe_1806" aria-label="Copy Instagram handle" title="Copy handle">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
+                                <div class="detail-body">
+                                    <span class="detail-label">Location</span>
+                                    <span class="detail-value">Dhalewadi, Junnar, Pune, India</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-extras spotlight-card" data-reveal="fade-up" data-delay="300">
+                        <div class="extra-group">
+                            <h4><i class="fas fa-language" aria-hidden="true"></i> Languages</h4>
+                            <div class="pill-group">
+                                <span class="soft-pill">English</span>
+                                <span class="soft-pill">Hindi</span>
+                                <span class="soft-pill">Marathi</span>
+                            </div>
+                        </div>
+                        <div class="extra-group">
+                            <h4><i class="fas fa-sparkles" aria-hidden="true"></i> Focus &amp; Interests</h4>
+                            <div class="pill-group">
+                                <span class="soft-pill"><i class="fas fa-microchip" aria-hidden="true"></i> IoT Telemetry</span>
+                                <span class="soft-pill"><i class="fas fa-laptop-code" aria-hidden="true"></i> Freelance Builds</span>
+                                <span class="soft-pill"><i class="fas fa-baseball-bat-ball" aria-hidden="true"></i> Cricket</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience Section -->
+        <section id="experience" class="experience">
+            <div class="container">
+                <div class="section-header" data-reveal="fade-up">
+                    <span class="section-eyebrow">02 / Career</span>
+                    <h2 class="section-title">Work Experience</h2>
+                    <p class="section-subtitle">Engineering production IoT platforms, modern web interfaces, and reliable deployments.</p>
+                </div>
+
+                <div class="experience-list">
+                    <!-- Current Role: Abhijeet Technoplast -->
+                    <article class="experience-card experience-card--current spotlight-card" data-reveal="fade-up" data-delay="100">
+                        <div class="exp-header">
+                            <div class="exp-company">
+                                <div class="exp-icon">
+                                    <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <div class="exp-title-row">
+                                        <h3>Software Engineer</h3>
+                                        <span class="current-pill"><span class="status-dot" aria-hidden="true"></span> Current</span>
+                                    </div>
+                                    <p class="exp-org">Abhijeet Technoplast, Pune</p>
+                                </div>
+                            </div>
+                            <div class="exp-meta">
+                                <span class="exp-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> March 2026 – Present</span>
+                                <span class="exp-duration">Full-Time &bull; Software Engineering</span>
+                            </div>
+                        </div>
+
+                        <ul class="exp-highlights">
+                            <li>Developing the <strong>Smart Monitoring System</strong>, an IoT-based industrial/device monitoring platform built with <strong>Next.js</strong> and <strong>Golang</strong>.</li>
+                            <li>Designing responsive, real-time monitoring dashboards in <strong>Next.js</strong> and <strong>React.js</strong> to visualize live telemetry, device states, and operational alerts.</li>
+                            <li>Building high-concurrency backend services and REST/WebSocket APIs in <strong>Golang</strong> to ingest, process, and serve IoT data reliably.</li>
+                            <li>Managing server environments, process lifecycles, and live hosting deployments using <strong>PM2</strong>, <strong>PuTTY (SSH)</strong>, and Linux hosting infrastructure.</li>
+                        </ul>
+
+                        <div class="exp-stack">
+                            <span>Next.js</span>
+                            <span>Golang</span>
+                            <span>IoT Systems</span>
+                            <span>React.js</span>
+                            <span>REST APIs</span>
+                            <span>WebSockets</span>
+                            <span>PM2</span>
+                            <span>PuTTY</span>
+                            <span>Server Hosting</span>
+                        </div>
+                    </article>
+
+                    <!-- Freelance Practice -->
+                    <article class="experience-card spotlight-card" data-reveal="fade-up" data-delay="180">
+                        <div class="exp-header">
+                            <div class="exp-company">
+                                <div class="exp-icon">
+                                    <i class="fas fa-rocket" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3>Part-Time Freelance Web Developer</h3>
+                                    <p class="exp-org">Independent / Client Projects</p>
+                                </div>
+                            </div>
+                            <div class="exp-meta">
+                                <span class="exp-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> Ongoing</span>
+                                <span class="exp-duration">Part-Time Freelancer</span>
+                            </div>
+                        </div>
+
+                        <ul class="exp-highlights">
+                            <li>Partnering with clients part-time to design, build, and deploy fast, mobile-first websites, AI-assisted platforms, and storefronts including <a href="https://xoomgrid.com/" target="_blank" rel="noopener noreferrer" class="inline-link">XoomGrid</a>, <a href="https://infomiles.in/" target="_blank" rel="noopener noreferrer" class="inline-link">Infomiles</a>, and <a href="https://new-collection-shopp.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-link">New Collection Shop</a>.</li>
+                            <li>Handling end-to-end delivery from UI engineering, Gemini AI chat integration, and validated enquiry pipelines (Resend) to domain setup, Vercel/VPS hosting, and <strong>PM2</strong> process management.</li>
+                        </ul>
+
+                        <div class="exp-stack">
+                            <span>Next.js</span>
+                            <span>React.js</span>
+                            <span>Tailwind CSS</span>
+                            <span>Gemini AI</span>
+                            <span>Resend</span>
+                            <span>Vercel</span>
+                            <span>Hosting &amp; DNS</span>
+                            <span>Responsive UI</span>
+                        </div>
+                    </article>
+
+                    <!-- Internship: Leap & Scale -->
+                    <article class="experience-card spotlight-card" data-reveal="fade-up" data-delay="260">
+                        <div class="exp-header">
+                            <div class="exp-company">
+                                <div class="exp-icon">
+                                    <i class="fas fa-briefcase" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3>Frontend Developer Intern</h3>
+                                    <p class="exp-org">Leap &amp; Scale Private Limited</p>
+                                </div>
+                            </div>
+                            <div class="exp-meta">
+                                <span class="exp-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> 4 Aug 2025 – 17 Nov 2025</span>
+                                <span class="exp-duration">3 Months Internship</span>
+                            </div>
+                        </div>
+
+                        <ul class="exp-highlights">
+                            <li>Worked as a Frontend Developer on real-time web applications in a collaborative agile environment.</li>
+                            <li>Built deep practical proficiency in <strong>React.js</strong> component architecture, props, state management, and lifecycle hooks.</li>
+                            <li>Integrated ecosystem libraries including <strong>Axios</strong>, <strong>MUI</strong>, <strong>Chakra UI</strong>, <strong>React Router</strong>, and <strong>React Icons</strong>.</li>
+                            <li>Implemented end-to-end <strong>REST API</strong> integration, asynchronous data fetching, error handling, and response management.</li>
+                            <li>Utilized <strong>Postman</strong> for API testing, validation, and endpoint documentation.</li>
+                            <li>Developed on <strong>Linux OS</strong> while crafting responsive UIs using HTML5, CSS3, JavaScript, and Bootstrap.</li>
+                        </ul>
+
+                        <div class="exp-stack">
+                            <span>React.js</span>
+                            <span>Axios</span>
+                            <span>MUI</span>
+                            <span>Chakra UI</span>
+                            <span>React Router</span>
+                            <span>REST APIs</span>
+                            <span>Postman</span>
+                            <span>Linux</span>
+                            <span>Bootstrap</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="education">
+            <div class="container">
+                <div class="section-header" data-reveal="fade-up">
+                    <span class="section-eyebrow">03 / Academics</span>
+                    <h2 class="section-title">Education</h2>
+                    <p class="section-subtitle">Strong academic foundation in Computer &amp; Information Technology.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item" data-reveal="fade-up" data-delay="100">
+                        <div class="timeline-dot">
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                        </div>
+                        <div class="timeline-content spotlight-card">
+                            <div class="timeline-top">
+                                <span class="timeline-date">Jun 2022 – 2025</span>
+                                <span class="score-badge">CGPA: 9.32 / 10.0</span>
+                            </div>
+                            <h3>Bachelor of Science (B.Sc.)</h3>
+                            <h4>Information Technology — SPPU</h4>
+                            <p class="timeline-inst">Shankarrao Butte Patil B.Sc.IT Senior College, Junnar (Savitribai Phule Pune University)</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-reveal="fade-up" data-delay="200">
+                        <div class="timeline-dot">
+                            <i class="fas fa-book-open" aria-hidden="true"></i>
+                        </div>
+                        <div class="timeline-content spotlight-card">
+                            <div class="timeline-top">
+                                <span class="timeline-date">Aug 2020 – Mar 2022</span>
+                                <span class="score-badge">Percentage: 58%</span>
+                            </div>
+                            <h3>Higher Secondary Education (HSC)</h3>
+                            <h4>Science Stream</h4>
+                            <p class="timeline-inst">Shri Shiv Chhatrapati College, Junnar, Pune, Maharashtra</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-reveal="fade-up" data-delay="300">
+                        <div class="timeline-dot">
+                            <i class="fas fa-school" aria-hidden="true"></i>
+                        </div>
+                        <div class="timeline-content spotlight-card">
+                            <div class="timeline-top">
+                                <span class="timeline-date">Jun 2014 – Mar 2020</span>
+                                <span class="score-badge">Percentage: 82%</span>
+                            </div>
+                            <h3>Secondary Education (SSC)</h3>
+                            <h4>Foundation Studies</h4>
+                            <p class="timeline-inst">Annasaheb Awate Vidyalaya, Kalyanpeth, Junnar, Pune</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills">
+            <div class="container">
+                <div class="section-header" data-reveal="fade-up">
+                    <span class="section-eyebrow">04 / Capabilities</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                    <p class="section-subtitle">Full-stack languages, IoT &amp; backend services, and production DevOps tooling.</p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="skill-filters" role="tablist" aria-label="Skill categories" data-reveal="fade-up" data-delay="100">
+                    <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+                    <button type="button" class="filter-btn" data-filter="languages" role="tab" aria-selected="false">Languages</button>
+                    <button type="button" class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
+                    <button type="button" class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Backend &amp; IoT</button>
+                    <button type="button" class="filter-btn" data-filter="devops" role="tab" aria-selected="false">Hosting &amp; DevOps</button>
+                    <button type="button" class="filter-btn" data-filter="data" role="tab" aria-selected="false">Python Data</button>
+                </div>
+
+                <div class="skills-grid" id="skillsGrid">
+                    <!-- Languages -->
+                    <div class="skill-card spotlight-card" data-category="languages" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-golang" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Golang (Go)</h4>
+                                <span class="skill-tag">Languages &amp; Backend</span>
+                            </div>
+                            <span class="skill-percent">82%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="82"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="languages" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-js" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>JavaScript (ES6+)</h4>
+                                <span class="skill-tag">Languages</span>
+                            </div>
+                            <span class="skill-percent">86%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="86"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="languages" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-java" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Java</h4>
+                                <span class="skill-tag">Languages</span>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="85"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="languages" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-python" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Python</h4>
+                                <span class="skill-tag">Languages</span>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="85"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="languages" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-php" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>PHP</h4>
+                                <span class="skill-tag">Languages</span>
+                            </div>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="75"></div></div>
+                    </div>
+
+                    <!-- Frontend -->
+                    <div class="skill-card spotlight-card" data-category="frontend" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-bolt-lightning" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Next.js</h4>
+                                <span class="skill-tag">Frontend Framework</span>
+                            </div>
+                            <span class="skill-percent">86%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="86"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="frontend" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-react" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>React.js</h4>
+                                <span class="skill-tag">Frontend</span>
+                            </div>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="88"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="frontend" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-html5" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>HTML5</h4>
+                                <span class="skill-tag">Frontend</span>
+                            </div>
+                            <span class="skill-percent">92%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="92"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="frontend" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-css3-alt" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>CSS3</h4>
+                                <span class="skill-tag">Frontend</span>
+                            </div>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="88"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="frontend" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-bootstrap" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Bootstrap / MUI / Chakra</h4>
+                                <span class="skill-tag">UI Libraries</span>
+                            </div>
+                            <span class="skill-percent">84%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="84"></div></div>
+                    </div>
+
+                    <!-- Backend & IoT -->
+                    <div class="skill-card spotlight-card" data-category="backend" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-microchip" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>IoT Monitoring Systems</h4>
+                                <span class="skill-tag">IoT &amp; Telemetry</span>
+                            </div>
+                            <span class="skill-percent">82%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="82"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="backend" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-plug" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>REST APIs &amp; Axios</h4>
+                                <span class="skill-tag">Backend</span>
+                            </div>
+                            <span class="skill-percent">86%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="86"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="backend" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>WebSockets</h4>
+                                <span class="skill-tag">Real-Time</span>
+                            </div>
+                            <span class="skill-percent">78%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="78"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="backend" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>MySQL / MySQLi</h4>
+                                <span class="skill-tag">Database</span>
+                            </div>
+                            <span class="skill-percent">82%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="82"></div></div>
+                    </div>
+
+                    <!-- Hosting & DevOps -->
+                    <div class="skill-card spotlight-card" data-category="devops" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-gears" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>PM2 Process Manager</h4>
+                                <span class="skill-tag">Hosting &amp; DevOps</span>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="85"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="devops" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-terminal" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>PuTTY &amp; SSH</h4>
+                                <span class="skill-tag">Server Admin</span>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="85"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="devops" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Web Hosting &amp; Deployment</h4>
+                                <span class="skill-tag">VPS &amp; Cloud</span>
+                            </div>
+                            <span class="skill-percent">86%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="86"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="devops" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-git-alt" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Git &amp; GitHub</h4>
+                                <span class="skill-tag">Version Control</span>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="85"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="devops" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-vial" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Postman</h4>
+                                <span class="skill-tag">API Testing</span>
+                            </div>
+                            <span class="skill-percent">86%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="86"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="devops" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fab fa-linux" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Linux &amp; Vercel</h4>
+                                <span class="skill-tag">Platforms</span>
+                            </div>
+                            <span class="skill-percent">84%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="84"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="devops" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>VS Code &amp; Cursor AI</h4>
+                                <span class="skill-tag">IDE &amp; AI Tools</span>
+                            </div>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="90"></div></div>
+                    </div>
+
+                    <!-- Python Data Libraries -->
+                    <div class="skill-card spotlight-card" data-category="data" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-table" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Pandas</h4>
+                                <span class="skill-tag">Python Data</span>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="85"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="data" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-calculator" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>NumPy</h4>
+                                <span class="skill-tag">Python Data</span>
+                            </div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="85"></div></div>
+                    </div>
+
+                    <div class="skill-card spotlight-card" data-category="data" data-reveal="fade-up">
+                        <div class="skill-top">
+                            <div class="skill-icon"><i class="fas fa-chart-bar" aria-hidden="true"></i></div>
+                            <div class="skill-meta">
+                                <h4>Matplotlib &amp; Seaborn</h4>
+                                <span class="skill-tag">Python Data</span>
+                            </div>
+                            <span class="skill-percent">82%</span>
+                        </div>
+                        <div class="skill-level"><div class="skill-bar" data-level="82"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects">
+            <div class="container">
+                <div class="section-header" data-reveal="fade-up">
+                    <span class="section-eyebrow">05 / Showcase</span>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-subtitle">IoT platforms, freelance storefront builds, and full-stack web applications.</p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1: Smart Monitoring System (Featured Flagship) -->
+                    <article class="project-card project-card--featured spotlight-card" data-reveal="fade-up" data-delay="100">
+                        <div class="project-img project-img--iot">
+                            <div class="project-visual-art" aria-hidden="true">
+                                <div class="iot-pulse-ring"></div>
+                                <div class="iot-node-core">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <div class="iot-telemetry-bars">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <span class="visual-caption">IoT Telemetry &bull; Go + Next.js</span>
+                            </div>
+                            <div class="project-badge project-badge--active">Current &bull; IoT Project</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Smart Monitoring System</h3>
+                            <p>
+                                An IoT-based real-time monitoring system built at Abhijeet Technoplast using Next.js and Golang for live device telemetry, status tracking, and server-hosted operations.
+                            </p>
+                            <div class="project-tech">
+                                <span>Next.js</span>
+                                <span>Golang</span>
+                                <span>IoT</span>
+                                <span>WebSockets</span>
+                                <span>PM2</span>
+                                <span>Hosting</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://app.abhijeetplastics.co.in/" target="_blank" rel="noopener noreferrer" class="btn primary-btn small-btn">
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                    <span>Live App</span>
+                                </a>
+                                <button type="button" class="btn secondary-btn small-btn project-detail-btn" data-project="smart-monitoring">
+                                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                                    <span>Architecture &amp; Details</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: XoomGrid (Freelance) -->
+                    <article class="project-card spotlight-card" data-reveal="fade-up" data-delay="140">
+                        <div class="project-img project-img--light project-img--xoomgrid">
+                            <img src="xoomgrid-logo.svg" alt="XoomGrid Official Website and AI Assistant Logo">
+                            <div class="project-badge project-badge--live">Freelance &bull; xoomgrid.com</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>XoomGrid &mdash; Website &amp; AI Assistant</h3>
+                            <p>
+                                A freelance digital &amp; industrial technology website for XoomGrid featuring 4 multi-section pages, an animated IoT pipeline, a streaming Gemini AI robot chat widget, and Resend-powered enquiry validation.
+                            </p>
+                            <div class="project-tech">
+                                <span>Next.js 16</span>
+                                <span>React 19</span>
+                                <span>Tailwind v4</span>
+                                <span>Gemini AI</span>
+                                <span>Resend</span>
+                                <span>Freelance</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://xoomgrid.com/" target="_blank" rel="noopener noreferrer" class="btn primary-btn small-btn">
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                    <span>Live Site</span>
+                                </a>
+                                <a href="https://github.com/Rohan-Badhe/xoomgrid-" target="_blank" rel="noopener noreferrer" class="btn secondary-btn small-btn">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>Code</span>
+                                </a>
+                                <button type="button" class="btn ghost-btn small-btn project-detail-btn" data-project="xoomgrid">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                    <span>Details</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Infomiles (Freelance) -->
+                    <article class="project-card spotlight-card" data-reveal="fade-up" data-delay="160">
+                        <div class="project-img project-img--light project-img--infomiles">
+                            <img src="logo.webp" alt="Infomiles Logo">
+                            <div class="project-badge project-badge--live">Freelance &bull; infomiles.in</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Infomiles</h3>
+                            <p>
+                                A freelance production web platform deployed live at infomiles.in featuring a clean, mobile-friendly user experience, structured content delivery, and custom domain hosting.
+                            </p>
+                            <div class="project-tech">
+                                <span>Web Platform</span>
+                                <span>Responsive UI</span>
+                                <span>Production Hosting</span>
+                                <span>Freelance</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://infomiles.in" target="_blank" rel="noopener noreferrer" class="btn primary-btn small-btn">
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                    <span>Live Demo</span>
+                                </a>
+                                <a href="https://github.com/Rohan-Badhe/Infomiles-" target="_blank" rel="noopener noreferrer" class="btn secondary-btn small-btn">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>Code</span>
+                                </a>
+                                <button type="button" class="btn ghost-btn small-btn project-detail-btn" data-project="infomiles">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                    <span>Details</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: New Collection Shop (Freelance) -->
+                    <article class="project-card spotlight-card" data-reveal="fade-up" data-delay="180">
+                        <div class="project-img project-img--shop">
+                            <div class="project-visual-art" aria-hidden="true">
+                                <div class="shop-icon-stage">
+                                    <i class="fas fa-bag-shopping"></i>
+                                </div>
+                                <span class="visual-caption">New Collection Shop</span>
+                            </div>
+                            <div class="project-badge">Freelance &bull; Live</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>New Collection Shop</h3>
+                            <p>
+                                A part-time freelance e-commerce storefront web application crafted with a clean shopping experience, responsive product browsing, and Vercel deployment.
+                            </p>
+                            <div class="project-tech">
+                                <span>Next.js / React</span>
+                                <span>Responsive UI</span>
+                                <span>Vercel</span>
+                                <span>Freelance</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://new-collection-shopp.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn primary-btn small-btn">
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                    <span>Live Site</span>
+                                </a>
+                                <button type="button" class="btn ghost-btn small-btn project-detail-btn" data-project="shop">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                    <span>Details</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: IQ Test Online -->
+                    <article class="project-card spotlight-card" data-reveal="fade-up" data-delay="240">
+                        <div class="project-img project-img--light">
+                            <img src="IQ.jpeg" alt="IQ Test Online Application Logo">
+                            <div class="project-badge">Live on Vercel</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>IQ Test Online</h3>
+                            <p>
+                                An interactive online IQ assessment web app featuring dynamic puzzles, real-time score calculation, user-friendly navigation, and responsive design.
+                            </p>
+                            <div class="project-tech">
+                                <span>React</span>
+                                <span>JavaScript</span>
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://iq-test-online-mini-project-jmxb.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn primary-btn small-btn">
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                    <span>Live Demo</span>
+                                </a>
+                                <a href="https://github.com/Rohan-Badhe/IQ-Test-Online-Mini-Project-" target="_blank" rel="noopener noreferrer" class="btn secondary-btn small-btn">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>Code</span>
+                                </a>
+                                <button type="button" class="btn ghost-btn small-btn project-detail-btn" data-project="iq">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                    <span>Details</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 6: Hostel Management System -->
+                    <article class="project-card spotlight-card" data-reveal="fade-up" data-delay="300">
+                        <div class="project-img">
+                            <img src="Hostel.jpeg" alt="Hostel Management System Banner">
+                            <div class="project-badge">Full-Stack System</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Hostel Management System</h3>
+                            <p>
+                                A full-stack hostel administration platform handling room allocation, student records, online fee tracking, leave requests, and RESTful API integration.
+                            </p>
+                            <div class="project-tech">
+                                <span>PHP</span>
+                                <span>Core Java</span>
+                                <span>MySQL</span>
+                                <span>Angular</span>
+                                <span>Postman</span>
+                                <span>AWS</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="btn primary-btn small-btn project-detail-btn" data-project="hostel">
+                                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                                    <span>Architecture &amp; Details</span>
+                                </button>
+                                <a href="https://github.com/Rohan-Badhe" target="_blank" rel="noopener noreferrer" class="btn secondary-btn small-btn">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>GitHub Profile</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements & Certifications Section -->
+        <section id="achievements" class="achievements">
+            <div class="container">
+                <div class="section-header" data-reveal="fade-up">
+                    <span class="section-eyebrow">06 / Milestones</span>
+                    <h2 class="section-title">Achievements &amp; Certifications</h2>
+                    <p class="section-subtitle">Continuous learning across security, AI tooling, and competitive tech events.</p>
+                </div>
+
+                <div class="achievements-grid">
+                    <div class="achievement-card spotlight-card" data-reveal="fade-up" data-delay="100">
+                        <div class="achievement-top">
+                            <div class="achievement-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+                            <span class="achievement-date">Feb 2025</span>
+                        </div>
+                        <h3>Windows Security Certificate</h3>
+                        <p class="achievement-issuer">Issued by Udemy</p>
+                        <p class="achievement-desc">Completed comprehensive training covering Windows OS hardening, threat vectors, and system security best practices.</p>
+                    </div>
+
+                    <div class="achievement-card spotlight-card" data-reveal="fade-up" data-delay="200">
+                        <div class="achievement-top">
+                            <div class="achievement-icon"><i class="fas fa-robot" aria-hidden="true"></i></div>
+                            <span class="achievement-date">Jan 2025</span>
+                        </div>
+                        <h3>AI Tools Workshop &amp; Bootcamp</h3>
+                        <p class="achievement-issuer">Issued by B10x</p>
+                        <p class="achievement-desc">Certified intensive workshop focused on modern AI productivity workflows, prompt engineering, and developer automation.</p>
+                    </div>
+
+                    <div class="achievement-card spotlight-card" data-reveal="fade-up" data-delay="300">
+                        <div class="achievement-top">
+                            <div class="achievement-icon"><i class="fas fa-trophy" aria-hidden="true"></i></div>
+                            <span class="achievement-date">Oct 2024</span>
+                        </div>
+                        <h3>Technophilia Coding Competition</h3>
+                        <p class="achievement-issuer">Jaihind College of Engineering, Junnar</p>
+                        <p class="achievement-desc">Competed in the annual inter-collegiate Technophilia tech fest coding and problem-solving events.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-header" data-reveal="fade-up">
+                    <span class="section-eyebrow">07 / Connect</span>
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="section-subtitle">Have a software engineering opportunity, freelance project, or any enquiry? Feel free to mail or message me anytime.</p>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-info" data-reveal="fade-up" data-delay="100">
+                        <div class="contact-card spotlight-card">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                                <div class="contact-text">
+                                    <h3>Email (Any Enquiry)</h3>
+                                    <a href="mailto:rohanbadhe97@gmail.com">rohanbadhe97@gmail.com</a>
+                                </div>
+                                <button type="button" class="copy-btn" data-copy="rohanbadhe97@gmail.com" aria-label="Copy email" title="Copy email">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+                                <div class="contact-text">
+                                    <h3>Phone</h3>
+                                    <a href="tel:+917057338057">+91 7057338057</a>
+                                </div>
+                                <button type="button" class="copy-btn" data-copy="+91 7057338057" aria-label="Copy phone" title="Copy phone">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fab fa-instagram" aria-hidden="true"></i></div>
+                                <div class="contact-text">
+                                    <h3>Instagram</h3>
+                                    <a href="https://www.instagram.com/rohanbadhe_1806/" target="_blank" rel="noopener noreferrer">@rohanbadhe_1806</a>
+                                </div>
+                                <button type="button" class="copy-btn" data-copy="rohanbadhe_1806" aria-label="Copy Instagram handle" title="Copy handle">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
+                                <div class="contact-text">
+                                    <h3>Location</h3>
+                                    <p>Dhalewadi, Junnar, Pune, Maharashtra, India</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-direct-mail">
+                                <p><i class="fas fa-bolt" aria-hidden="true"></i> Prefer direct email? You can mail me for any job, IoT, or freelance enquiry.</p>
+                                <a href="mailto:rohanbadhe97@gmail.com?subject=Enquiry%20for%20Rohan%20Badhe" class="btn secondary-btn small-btn">
+                                    <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+                                    <span>Mail rohanbadhe97@gmail.com</span>
+                                </a>
+                            </div>
+
+                            <div class="contact-socials">
+                                <a href="https://www.linkedin.com/in/rohan-badhe-35530232a/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://github.com/Rohan-Badhe" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://www.instagram.com/rohanbadhe_1806/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://www.hackerrank.com/profile/RohanBadhe107" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="HackerRank">
+                                    <i class="fab fa-hackerrank" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-wrap spotlight-card" data-reveal="fade-up" data-delay="200">
+                        <div class="form-banner">
+                            <div>
+                                <h3>Send an Enquiry</h3>
+                                <p>Select a topic below and send your message directly to my inbox via Resend.</p>
+                            </div>
+                        </div>
+
+                        <form id="contactForm" novalidate>
+                            <div class="honeypot-field" aria-hidden="true">
+                                <label for="website">Website</label>
+                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                            </div>
+                            <div class="enquiry-group">
+                                <span class="enquiry-label">Enquiry Type</span>
+                                <div class="enquiry-chips" role="group" aria-label="Enquiry type">
+                                    <button type="button" class="enquiry-chip active" data-topic="Freelance Project">Freelance Project</button>
+                                    <button type="button" class="enquiry-chip" data-topic="Software Engineering Role">Job / Role</button>
+                                    <button type="button" class="enquiry-chip" data-topic="IoT & Full-Stack Enquiry">IoT / Tech</button>
+                                    <button type="button" class="enquiry-chip" data-topic="General Enquiry">General Enquiry</button>
+                                </div>
+                                <input type="hidden" id="enquiryType" name="enquiryType" value="Freelance Project">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Your Name</label>
+                                    <div class="input-wrap">
+                                        <i class="far fa-user" aria-hidden="true"></i>
+                                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                                    </div>
+                                    <span class="field-error" id="nameError"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Your Email</label>
+                                    <div class="input-wrap">
+                                        <i class="far fa-envelope" aria-hidden="true"></i>
+                                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                                    </div>
+                                    <span class="field-error" id="emailError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <div class="input-wrap">
+                                    <i class="far fa-bookmark" aria-hidden="true"></i>
+                                    <input type="text" id="subject" name="subject" placeholder="Website / IoT / Full-Stack Enquiry" required>
+                                </div>
+                                <span class="field-error" id="subjectError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="message">Message</label>
+                                    <span class="char-count" id="charCount">0 / 1000</span>
+                                </div>
+                                <textarea id="message" name="message" maxlength="1000" placeholder="Share your project requirements, timeline, or enquiry details..." required></textarea>
+                                <span class="field-error" id="messageError"></span>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn primary-btn submit-btn">
+                                    <span>Send Message</span>
+                                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="btn ghost-btn small-btn" id="copyEmailBtn" data-copy="rohanbadhe97@gmail.com">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                    <span>Copy Email</span>
+                                </button>
+                            </div>
+                            <div class="form-feedback" id="formStatus" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo-container">
+                        <div class="RB">RB</div>
+                        <span class="logo-text">Rohan Badhe</span>
+                    </div>
+                    <p>Software Engineer at Abhijeet Technoplast, Pune &amp; Part-Time Freelancer building IoT platforms, Next.js/Golang apps, and hosted solutions.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-social">
+                    <h3>Connect</h3>
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/rohan-badhe-35530232a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="https://github.com/Rohan-Badhe" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/rohanbadhe_1806/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.hackerrank.com/profile/RohanBadhe107" target="_blank" rel="noopener noreferrer" aria-label="HackerRank"><i class="fab fa-hackerrank" aria-hidden="true"></i></a>
+                        <a href="mailto:rohanbadhe97@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                        <a href="tel:+917057338057" aria-label="Phone"><i class="fas fa-phone" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear">2026</span> Rohan Badhe. All rights reserved.</p>
+                <p>Built with <i class="fas fa-heart" aria-hidden="true"></i> &amp; clean code</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <div class="modal-header">
+                <span class="modal-eyebrow" id="modalEyebrow">Project Overview</span>
+                <h3 id="modalTitle">Project Title</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modalSummary"></p>
+                <h4>Key Highlights</h4>
+                <ul id="modalHighlights"></ul>
+                <h4>Tech Stack</h4>
+                <div class="project-tech" id="modalTech"></div>
+            </div>
+            <div class="modal-footer" id="modalLinks"></div>
+        </div>
+    </div>
+
+    <!-- Back to Top Floating Button with Scroll Ring -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+        <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="progress-ring-bg" cx="24" cy="24" r="20" />
+            <circle class="progress-ring-circle" cx="24" cy="24" r="20" />
+        </svg>
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Gemini AI Portfolio Chatbot -->
+    <div class="chatbot-widget" id="chatbotWidget">
+        <section class="chatbot-panel" id="chatbotPanel" aria-label="Rohan's AI Assistant" aria-hidden="true">
+            <div class="chatbot-header">
+                <div class="chatbot-identity">
+                    <div class="chatbot-avatar" aria-hidden="true">
+                        <i class="fas fa-robot"></i>
+                        <span class="chatbot-status-dot"></span>
+                    </div>
+                    <div>
+                        <h3>Rohan's AI Assistant</h3>
+                        <p id="chatbotStatusText">Powered by Google Gemini</p>
+                    </div>
+                </div>
+                <div class="chatbot-header-actions">
+                    <button type="button" class="chatbot-icon-btn" id="chatbotClear" aria-label="Clear chat history" title="Clear chat">
+                        <i class="fas fa-rotate-right" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="chatbot-icon-btn" id="chatbotClose" aria-label="Close AI chat" title="Close chat">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite"></div>
+
+            <div class="chatbot-suggestions" id="chatbotSuggestions" aria-label="Suggested questions">
+                <button type="button" class="chatbot-chip" data-prompt="What projects has Rohan built?">Projects</button>
+                <button type="button" class="chatbot-chip" data-prompt="Tell me about Rohan's IoT & Golang experience.">IoT &amp; Golang</button>
+                <button type="button" class="chatbot-chip" data-prompt="What is Rohan's tech stack and education?">Skills &amp; Education</button>
+                <button type="button" class="chatbot-chip" data-prompt="How can I contact or hire Rohan?">Hire / Contact</button>
+            </div>
+
+            <form class="chatbot-input-form" id="chatbotForm" novalidate>
+                <input
+                    type="text"
+                    id="chatbotInput"
+                    name="chatMessage"
+                    placeholder="Ask about Rohan's skills, projects, or hiring..."
+                    maxlength="1000"
+                    autocomplete="off"
+                    aria-label="Ask Rohan's AI Assistant"
+                >
+                <button type="submit" class="chatbot-send-btn" id="chatbotSend" aria-label="Send message">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                </button>
+            </form>
+        </section>
+
+        <button
+            type="button"
+            class="chatbot-launcher"
+            id="chatbotLauncher"
+            aria-label="Open AI Portfolio Assistant"
+            aria-expanded="false"
+            aria-controls="chatbotPanel"
+            title="Ask Rohan's AI Assistant"
+        >
+            <i class="fas fa-robot chatbot-launcher-icon-open" aria-hidden="true"></i>
+            <i class="fas fa-times chatbot-launcher-icon-close" aria-hidden="true"></i>
+            <span class="chatbot-launcher-label">Ask AI</span>
+        </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i class="fas fa-check-circle" aria-hidden="true"></i>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="script.js"></script>
+</body>
+</html>
