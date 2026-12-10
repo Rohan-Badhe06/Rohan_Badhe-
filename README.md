@@ -48,7 +48,7 @@ This portfolio is built with semantic **HTML5**, modern **CSS3** (custom propert
 - **🎛️ Interactive Skill Category Tabs** — Filter 24 skills across `All`, `Languages`, `Frontend`, `Backend & IoT`, `Hosting & DevOps`, and `Python Data` with animated progress bars.
 - **🗂️ Project Architecture Modal** — Deep-dive modal for every project with highlights, tech stack badges, live demo links, keyboard `Escape` support, and focus restoration.
 - **🤖 Gemini AI Portfolio Assistant** — Floating glassmorphic chat widget powered by **Google Gemini** (`/api/chat`) with portfolio context, quick-reply prompts, safe Markdown rendering, and `sessionStorage` history.
-- **📬 Smart Enquiry Contact Form** — Topic selector chips (`Freelance Project`, `Job / Role`, `IoT / Tech`, `General Enquiry`), live character counter, inline validation, honeypot spam protection, one-click clipboard copy with toast notifications, and **Resend** email delivery (`/api/contact`).
+- **📬 Smart Enquiry Contact Form** — Topic selector chips (`Freelance Project`, `Job / Role`, `IoT / Tech`, `General Enquiry`), live character counter, inline validation, one-click clipboard copy with toast notifications, and `mailto:` handoff.
 - **📱 Fully Responsive Navigation & Layout** — Slide-out drawer with backdrop blur below `1024px`, sticky scroll progress bar, and circular SVG back-to-top indicator.
 
 ---
@@ -142,10 +142,10 @@ This portfolio is built with semantic **HTML5**, modern **CSS3** (custom propert
 Portfolio Rohan Badhe/
 ├── index.html               # Semantic portfolio markup, chatbot widget, modals & contact form
 ├── style.css                # Dark/Light design tokens, chatbot UI, bento grids & breakpoints
-├── script.js                # Canvas particles, Typed.js, Gemini chat & Resend form logic
-├── vercel-api.js            # Vercel serverless function (/api/chat, /api/contact, /api/health)
+├── script.js                # Canvas particles, Typed.js, Gemini chat & mailto form logic
+├── vercel-api.js            # Vercel serverless function (/api/chat, /api/health)
 ├── vercel.json              # Vercel static CDN + /api/* serverless routing configuration
-├── .env                     # Local env variables template (gitignored)
+├── .env                     # Local Gemini env variables (gitignored)
 ├── .env.example             # Environment variable reference
 ├── .gitignore               # Ignores .env and OS temporary files
 ├── favicon.svg              # Custom RB monogram favicon
@@ -168,9 +168,6 @@ Portfolio Rohan Badhe/
    ```env
    GEMINI_API_KEY=your_google_gemini_api_key_here
    GEMINI_MODEL=gemini-2.5-flash
-   RESEND_API_KEY=your_resend_api_key_here
-   RESEND_FROM_EMAIL=Portfolio Contact <onboarding@resend.dev>
-   CONTACT_TO_EMAIL=badherohan37@gmail.com
    ```
 
 3. **Redeploy on Vercel** so the new environment variables take effect.

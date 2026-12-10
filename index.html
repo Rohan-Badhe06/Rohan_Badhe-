@@ -1153,15 +1153,11 @@
                         <div class="form-banner">
                             <div>
                                 <h3>Send an Enquiry</h3>
-                                <p>Select a topic below and send your message directly to my inbox via Resend.</p>
+                                <p>Select a topic below or write your message — it prepares an instant email ready to send.</p>
                             </div>
                         </div>
 
                         <form id="contactForm" novalidate>
-                            <div class="honeypot-field" aria-hidden="true">
-                                <label for="website">Website</label>
-                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-                            </div>
                             <div class="enquiry-group">
                                 <span class="enquiry-label">Enquiry Type</span>
                                 <div class="enquiry-chips" role="group" aria-label="Enquiry type">
@@ -1304,7 +1300,7 @@
 
     <!-- Gemini AI Portfolio Chatbot -->
     <div class="chatbot-widget" id="chatbotWidget">
-        <section class="chatbot-panel" id="chatbotPanel" aria-label="Rohan's AI Assistant" aria-hidden="true">
+        <div class="chatbot-panel" id="chatbotPanel" role="dialog" aria-label="Rohan's AI Assistant" aria-hidden="true">
             <div class="chatbot-header">
                 <div class="chatbot-identity">
                     <div class="chatbot-avatar" aria-hidden="true">
@@ -1349,7 +1345,7 @@
                     <i class="fas fa-paper-plane" aria-hidden="true"></i>
                 </button>
             </form>
-        </section>
+        </div>
 
         <button
             type="button"

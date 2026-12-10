@@ -645,32 +645,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (contactForm) {
-        const submitBtn = contactForm.querySelector('.submit-btn');
-        const submitBtnSpan = submitBtn ? submitBtn.querySelector('span') : null;
-        const submitBtnIcon = submitBtn ? submitBtn.querySelector('i') : null;
-        const websiteInput = document.getElementById('website');
-
-        function setSubmitting(loading) {
-            if (!submitBtn) return;
-            submitBtn.disabled = loading;
-            submitBtn.classList.toggle('is-loading', loading);
-            if (submitBtnSpan) submitBtnSpan.textContent = loading ? 'Sending...' : 'Send Message';
-            if (submitBtnIcon) {
-                submitBtnIcon.className = loading ? 'fas fa-spinner fa-spin' : 'fas fa-paper-plane';
-            }
-        }
-
-        contactForm.addEventListener('submit', async (e) => {
+        contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const name = document.getElementById('name').value.trim();
             const email = document.getElementById('email').value.trim();
             const subject = document.getElementById('subject').value.trim();
             const message = messageEl ? messageEl.value.trim() : '';
             const topic = enquiryTypeInput ? enquiryTypeInput.value : 'General Enquiry';
-            const website = websiteInput ? websiteInput.value.trim() : '';
 
             let hasError = false;
-            if (!name || name.length < 2) {
+            if (!name) {
                 setFieldError('name', 'nameError', 'Please enter your name.');
                 hasError = true;
             }
@@ -679,12 +663,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 setFieldError('email', 'emailError', 'Please enter a valid email address.');
                 hasError = true;
             }
-            if (!subject || subject.length < 2) {
+            if (!subject) {
                 setFieldError('subject', 'subjectError', 'Please add a subject.');
                 hasError = true;
             }
-            if (!message || message.length < 5) {
-                setFieldError('message', 'messageError', 'Please write a short message (at least 5 characters).');
+            if (!message) {
+                setFieldError('message', 'messageError', 'Please write a short message.');
                 hasError = true;
             }
 
@@ -696,73 +680,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            if (window.location.protocol === 'file:') {
-                if (formStatus) {
-                    formStatus.classList.add('error');
-                    formStatus.textContent = 'Deploy on Vercel (or run "vercel dev") with RESEND_API_KEY configured to send emails via Resend.';
-                }
-                return;
-            }
-
-            setSubmitting(true);
             if (formStatus) {
                 formStatus.classList.remove('error');
-                formStatus.textContent = 'Sending your message via Resend...';
+                formStatus.textContent = `Thanks, ${name}! Opening your email client for "${topic}"...`;
             }
+            showToast('Enquiry ready! Opening your email app.');
 
-            try {
-                const response = await fetch('/api/contact', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        enquiryType: topic,
-                        name,
-                        email,
-                        subject,
-                        message,
-                        website
-                    })
-                });
-
-                const data = await response.json().catch(() => ({}));
-
-                if (!response.ok) {
-                    if (data && data.fieldErrors) {
-                        Object.entries(data.fieldErrors).forEach(([field, errMsg]) => {
-                            setFieldError(field, `${field}Error`, errMsg);
-                        });
-                    }
-
-                    const fallbackMsg =
-                        response.status === 404 || response.status === 405
-                            ? 'Contact API is unavailable here. Deploy on Vercel (or run "vercel dev") with RESEND_API_KEY configured.'
-                            : data.error || 'Could not send message. Please try again.';
-
-                    if (formStatus) {
-                        formStatus.classList.add('error');
-                        formStatus.textContent = fallbackMsg;
-                    }
-                    showToast('Unable to send message right now.');
-                    return;
-                }
-
-                if (formStatus) {
-                    formStatus.classList.remove('error');
-                    formStatus.textContent =
-                        data.message || `Thanks, ${name}! Your "${topic}" message was sent successfully.`;
-                }
-                showToast('Message sent via Resend!');
-                contactForm.reset();
-                if (charCountEl) charCountEl.textContent = '0 / 1000';
-            } catch (err) {
-                if (formStatus) {
-                    formStatus.classList.add('error');
-                    formStatus.textContent = 'Network error. Please check your connection or Vercel deployment and try again.';
-                }
-                showToast('Network error while sending message.');
-            } finally {
-                setSubmitting(false);
-            }
+            const mailSubject = encodeURIComponent(`[${topic}] ${subject}`);
+            const mailBody = encodeURIComponent(
+                `Hi Rohan,\n\nEnquiry Type: ${topic}\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+            );
+            window.location.href = `mailto:rohanbadhe97@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+            contactForm.reset();
+            if (charCountEl) charCountEl.textContent = '0 / 1000';
         });
     }
 

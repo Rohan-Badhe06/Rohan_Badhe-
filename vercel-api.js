@@ -1,6 +1,6 @@
 // ============================================================================
-// Vercel Serverless API Handler (/api/health, /api/chat, /api/contact)
-// Configure keys in Vercel Dashboard -> Project Settings -> Environment Variables
+// Vercel Serverless API Handler for Google Gemini Chatbot (/api/health, /api/chat)
+// Configure GEMINI_API_KEY in Vercel Dashboard -> Project Settings -> Environment Variables
 // ============================================================================
 
 function isConfiguredKey(value, placeholder) {
@@ -47,7 +47,7 @@ VERIFIED PROFILE — ROHAN BADHE:
   - GitHub: https://github.com/Rohan-Badhe
   - LinkedIn: https://www.linkedin.com/in/rohan-badhe-35530232a/
   - Instagram: @rohanbadhe_1806
-  - Visitors can also send an enquiry directly using the Contact form on this page (#contact).`;
+  - Visitors can also send an enquiry using the Contact form on this page (#contact).`;
 
 function sendJson(res, statusCode, payload) {
     res.statusCode = statusCode;
@@ -105,15 +105,6 @@ async function readJsonBody(req, maxBytes = 64 * 1024) {
             reject(Object.assign(err, { statusCode: 400 }));
         });
     });
-}
-
-function escapeHtml(str) {
-    return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
 }
 
 async function handleChat(req, res) {
@@ -220,152 +211,6 @@ async function handleChat(req, res) {
     sendJson(res, lastStatus, { error: lastError });
 }
 
-async function handleContact(req, res) {
-    let body;
-    try {
-        body = await readJsonBody(req);
-    } catch (err) {
-        sendJson(res, err.statusCode || 400, { error: err.message });
-        return;
-    }
-
-    // Honeypot bot check
-    if (typeof body.website === 'string' && body.website.trim() !== '') {
-        sendJson(res, 200, { ok: true, message: 'Message received!' });
-        return;
-    }
-
-    const enquiryType = typeof body.enquiryType === 'string' && body.enquiryType.trim()
-        ? body.enquiryType.trim().slice(0, 80)
-        : 'General Enquiry';
-    const name = typeof body.name === 'string' ? body.name.trim() : '';
-    const email = typeof body.email === 'string' ? body.email.trim() : '';
-    const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
-    const message = typeof body.message === 'string' ? body.message.trim() : '';
-
-    const fieldErrors = {};
-    if (!name || name.length < 2) {
-        fieldErrors.name = 'Please enter your name (at least 2 characters).';
-    } else if (name.length > 120) {
-        fieldErrors.name = 'Name must be 120 characters or fewer.';
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailPattern.test(email) || email.length > 160) {
-        fieldErrors.email = 'Please enter a valid email address.';
-    }
-
-    if (!subject || subject.length < 2) {
-        fieldErrors.subject = 'Please add a subject.';
-    } else if (subject.length > 180) {
-        fieldErrors.subject = 'Subject must be 180 characters or fewer.';
-    }
-
-    if (!message || message.length < 5) {
-        fieldErrors.message = 'Please write a short message (at least 5 characters).';
-    } else if (message.length > 1000) {
-        fieldErrors.message = 'Message must be 1000 characters or fewer.';
-    }
-
-    if (Object.keys(fieldErrors).length > 0) {
-        sendJson(res, 400, {
-            error: 'Please fix the highlighted fields above.',
-            fieldErrors
-        });
-        return;
-    }
-
-    const resendKey = process.env.RESEND_API_KEY;
-    if (!isConfiguredKey(resendKey, 'your_resend_api_key_here')) {
-        sendJson(res, 503, {
-            code: 'RESEND_NOT_CONFIGURED',
-            error: 'Resend API key is not configured yet. Add RESEND_API_KEY in Vercel Environment Variables.'
-        });
-        return;
-    }
-
-    const fromEmail = (process.env.RESEND_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>').trim();
-    const toEmail = (process.env.CONTACT_TO_EMAIL || 'badherohan37@gmail.com').trim();
-    const safeEnquiryType = escapeHtml(enquiryType);
-    const safeName = escapeHtml(name);
-    const safeEmail = escapeHtml(email);
-    const safeSubject = escapeHtml(subject);
-    const safeMessageHtml = escapeHtml(message).replace(/\r?\n/g, '<br>');
-
-    const htmlBody = `
-        <div style="font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #0f172a; color: #e2e8f0; border-radius: 12px; border: 1px solid #1e293b;">
-            <p style="margin: 0 0 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #38bdf8;">Portfolio Contact Enquiry</p>
-            <h2 style="margin: 0 0 20px; font-size: 20px; color: #f8fafc;">[${safeEnquiryType}] ${safeSubject}</h2>
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; background: #070b14; border-radius: 8px; overflow: hidden;">
-                <tr>
-                    <td style="padding: 10px 14px; font-size: 13px; color: #94a3b8; width: 130px; border-bottom: 1px solid #1e293b;">Enquiry Type</td>
-                    <td style="padding: 10px 14px; font-size: 14px; color: #f8fafc; border-bottom: 1px solid #1e293b;">${safeEnquiryType}</td>
-                </tr>
-                <tr>
-                    <td style="padding: 10px 14px; font-size: 13px; color: #94a3b8; border-bottom: 1px solid #1e293b;">Name</td>
-                    <td style="padding: 10px 14px; font-size: 14px; color: #f8fafc; border-bottom: 1px solid #1e293b;">${safeName}</td>
-                </tr>
-                <tr>
-                    <td style="padding: 10px 14px; font-size: 13px; color: #94a3b8;">Reply Email</td>
-                    <td style="padding: 10px 14px; font-size: 14px; color: #38bdf8;"><a href="mailto:${safeEmail}" style="color: #38bdf8; text-decoration: none;">${safeEmail}</a></td>
-                </tr>
-            </table>
-            <div style="padding: 16px; background: #070b14; border-radius: 8px; border-left: 3px solid #38bdf8;">
-                <p style="margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8;">Message</p>
-                <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #f1f5f9;">${safeMessageHtml}</p>
-            </div>
-            <p style="margin: 18px 0 0; font-size: 12px; color: #64748b;">Sent from Rohan Badhe's Portfolio via Resend.</p>
-        </div>
-    `.trim();
-
-    const textBody = [
-        'New Portfolio Contact Enquiry',
-        `Enquiry Type: ${enquiryType}`,
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Subject: ${subject}`,
-        '',
-        'Message:',
-        message
-    ].join('\n');
-
-    try {
-        const upstream = await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-                Authorization: `Bearer ${resendKey}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                from: fromEmail,
-                to: [toEmail],
-                reply_to: email,
-                subject: `[${enquiryType}] ${subject}`,
-                html: htmlBody,
-                text: textBody
-            })
-        });
-
-        const data = await upstream.json().catch(() => ({}));
-
-        if (!upstream.ok) {
-            const errMsg = data && data.message ? data.message : `Resend API error (${upstream.status})`;
-            sendJson(res, upstream.status >= 400 && upstream.status < 500 ? upstream.status : 502, {
-                error: errMsg
-            });
-            return;
-        }
-
-        sendJson(res, 200, {
-            ok: true,
-            id: data.id || null,
-            message: `Thanks, ${name}! Your "${enquiryType}" message has been sent directly to Rohan.`
-        });
-    } catch (err) {
-        sendJson(res, 502, { error: err.message || 'Failed to send email via Resend.' });
-    }
-}
-
 module.exports = async (req, res) => {
     const reqUrl = new URL(req.url || '/', 'http://localhost');
     const routeParam = reqUrl.searchParams.get('route');
@@ -374,19 +219,13 @@ module.exports = async (req, res) => {
     if (apiPath === '/api/health' && req.method === 'GET') {
         sendJson(res, 200, {
             ok: true,
-            geminiConfigured: isConfiguredKey(process.env.GEMINI_API_KEY, 'your_google_gemini_api_key_here'),
-            resendConfigured: isConfiguredKey(process.env.RESEND_API_KEY, 'your_resend_api_key_here')
+            geminiConfigured: isConfiguredKey(process.env.GEMINI_API_KEY, 'your_google_gemini_api_key_here')
         });
         return;
     }
 
     if (apiPath === '/api/chat' && req.method === 'POST') {
         await handleChat(req, res);
-        return;
-    }
-
-    if (apiPath === '/api/contact' && req.method === 'POST') {
-        await handleContact(req, res);
         return;
     }
 
