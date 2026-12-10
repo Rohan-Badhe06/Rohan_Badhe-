@@ -170,7 +170,7 @@ Portfolio Rohan Badhe/
    GEMINI_MODEL=gemini-2.5-flash
    RESEND_API_KEY=your_resend_api_key_here
    RESEND_FROM_EMAIL=Portfolio Contact <onboarding@resend.dev>
-   CONTACT_TO_EMAIL=rohanbadhe97@gmail.com
+   CONTACT_TO_EMAIL=badherohan37@gmail.com
    ```
 
 3. **Redeploy on Vercel** so the new environment variables take effect.

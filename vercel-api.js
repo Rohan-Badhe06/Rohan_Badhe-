@@ -285,7 +285,7 @@ async function handleContact(req, res) {
     }
 
     const fromEmail = (process.env.RESEND_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>').trim();
-    const toEmail = (process.env.CONTACT_TO_EMAIL || 'rohanbadhe97@gmail.com').trim();
+    const toEmail = (process.env.CONTACT_TO_EMAIL || 'badherohan37@gmail.com').trim();
     const safeEnquiryType = escapeHtml(enquiryType);
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
