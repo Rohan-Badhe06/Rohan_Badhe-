@@ -31,6 +31,7 @@ VERIFIED PROFILE — ROHAN BADHE:
   4. New Collection Shop (Freelance): Mobile-first e-commerce storefront deployed on Vercel. Live: https://new-collection-shopp.vercel.app/
   5. IQ Test Online: Interactive React & JavaScript cognitive assessment app with real-time scoring. Live: https://iq-test-online-mini-project-jmxb.vercel.app/ | GitHub: https://github.com/Rohan-Badhe/IQ-Test-Online-Mini-Project-
   6. Hostel Management System: Full-stack platform for room allocation, student records, fee tracking, and leave requests using PHP, Core Java, MySQL/MySQLi, Angular, REST APIs, Postman, and AWS.
+  7. Rohan AI — Personal AI Assistant: ChatGPT-style Next.js & React personal AI workspace with New Chat & conversation sidebar, Ctrl+K command palette, Explore Prompts library, quick-start prompt cards, and POST /api/chat backend deployed on Vercel. Live: https://rohan-ai-two.vercel.app/ | GitHub: https://github.com/Rohan-Badhe/Rohan-AI
 - Technical Skills:
   - Languages: Golang (Go), JavaScript (ES6+), Java, Python, PHP
   - Frontend: Next.js, React.js, HTML5, CSS3, Bootstrap, MUI, Chakra UI

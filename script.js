@@ -509,6 +509,33 @@ document.addEventListener('DOMContentLoaded', () => {
                     variant: 'primary-btn'
                 }
             ]
+        },
+        'rohan-ai': {
+            eyebrow: 'AI Web App • rohan-ai-two.vercel.app',
+            title: 'Rohan AI — Personal AI Assistant',
+            summary:
+                'A fast, minimal ChatGPT-style personal AI workspace built with Next.js and React, featuring a conversation sidebar, keyboard-first Ctrl + K command palette, prompt library, and live Vercel deployment.',
+            highlights: [
+                'Built a chat-first welcome screen with four one-click starter cards (Build a website, Explain something, Write something, Solve a problem) plus an Explore Prompts library.',
+                'Implemented a left sidebar with New Chat creation, per-thread conversation list, Settings modal, and a Personal Workspace profile card.',
+                'Added a Ctrl + K Command Palette for fast keyboard-only navigation along with Enter to send and Shift + Enter for multi-line messages.',
+                'Wired frontend chat threads to a Next.js API route (POST /api/chat) for AI model responses and deployed live on Vercel.'
+            ],
+            tech: ['Next.js', 'React', 'AI Chat UI', 'Command Palette', 'API Routes', 'Vercel'],
+            links: [
+                {
+                    label: 'Live Demo',
+                    href: 'https://rohan-ai-two.vercel.app/',
+                    icon: 'fas fa-external-link-alt',
+                    variant: 'primary-btn'
+                },
+                {
+                    label: 'Code',
+                    href: 'https://github.com/Rohan-Badhe/Rohan-AI',
+                    icon: 'fab fa-github',
+                    variant: 'secondary-btn'
+                }
+            ]
         }
     };
 
