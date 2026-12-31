@@ -837,7 +837,7 @@ nav {
 }
 
 .badge-python {
-    bottom: 120px;
+    top: 26%;
     left: -26px;
     animation-delay: -1.8s;
 }
